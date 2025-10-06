@@ -1,0 +1,53 @@
+/* --- Root Variables --- */
+:root {
+    --privacy-blur-radius: 8px;
+    --privacy-blur-transition: 0.3s ease;
+}
+
+/* === SPACES BLUR STYLES === */
+
+/* Primary trigger for blurring the Spaces list */
+body.clickup-spaces-blurred [data-test="project-list-bar"] {
+    filter: blur(var(--privacy-blur-radius)) !important;
+    transition: filter var(--privacy-blur-transition) !important;
+    pointer-events: none; /* Prevent interaction with blurred elements */
+}
+
+/* Double protection: makes text unreadable even if blur fails */
+body.clickup-spaces-blurred [data-test="project-list-bar"] * {
+    color: transparent !important;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.5) !important;
+    user-select: none !important;
+}
+
+
+/* === CHANNELS VISIBILITY STYLES === */
+
+/* 
+  Primary trigger for hiding the Channels/DMs list in the chat sidebar.
+  We target the virtualized list container.
+*/
+body.clickup-channels-hidden div[data-testid="virtuoso-item-list"] {
+    display: none !important;
+}
+
+
+/* === UI INDICATOR STYLES === */
+/* This badge is optional and currently disabled in content.js to avoid confusion.
+   You can re-enable it if you wish to have an on-screen indicator. */
+#clickup-privacy-indicator {
+    position: fixed;
+    z-index: 999999;
+    top: 16px;
+    left: 16px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font: 600 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: rgba(30, 41, 59, 0.85);
+    color: #f1f5f9;
+    user-select: none;
+    pointer-events: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
